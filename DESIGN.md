@@ -59,6 +59,8 @@ When the primary navigation sidebar is visible, the header logo occupies the lef
 
 Use light appearance and Wide layout for a new desktop reader. Honour saved choices on navigation and reload. The native appearance control remains available on mobile, which hides the width control. Preserve visible focus, keyboard operation, icon and label contrast for both header controls. Keep Mermaid, the 2D graph, the 3D graph and search assets local. Browser checks cover Chromium and WebKit.
 
+The standalone product preview follows the same defaults and reads the reader’s wiki preferences. In Wide layout, align the logo, records and footer on a shared fluid rail with small gutters. Use the wiki canvas, text, panel and control colours in both themes. Keep the risk and status colours from Turva’s components so readers can interpret the records.
+
 The input is `config/wiki-appearance.json`. The generated role values are in `docs/assets/appearance/tokens.json`. The secondary violet styles are in `docs/assets/turva.css`.
 
 ## Verify the rendered Turva pages

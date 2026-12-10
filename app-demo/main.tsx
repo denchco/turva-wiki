@@ -132,11 +132,37 @@ document.querySelector<HTMLAnchorElement>(".skip-link")?.addEventListener("click
   document.getElementById("preview-main")?.focus();
 });
 
-// DataTableControlled's SearchProvider uses the React Router location.
-// The public entry is a static file. Its record links are native fragments.
-createRoot(document.getElementById("preview-root")!).render(
-  <MantineProvider theme={theme} cssVariablesResolver={cssVariablesResolver} defaultColorScheme="auto"
-    colorSchemeManager={colourScheme}>
-    <MemoryRouter><Preview /></MemoryRouter>
-  </MantineProvider>,
-);
+const app = createRoot(document.getElementById("preview-root")!);
+const wikiMount = location.pathname.endsWith("/assets/turva-app/app.html");
+const paletteKey = new URL("../../", location.href).pathname + ".__palette";
+const widthKey = "denchco-kb-wiki-layout-width";
+
+function applyWikiAppearance() {
+  let scheme: "light" | "dark" = "light";
+  let width = "wide";
+  if (wikiMount) {
+    try {
+      if (localStorage.getItem(widthKey) === "standard") width = "standard";
+      const palette = JSON.parse(localStorage.getItem(paletteKey) ?? "null");
+      if (palette?.color?.scheme === "slate") scheme = "dark";
+    } catch {
+      // A standalone download or a browser with restricted storage can use the defaults.
+    }
+  }
+  document.documentElement.dataset.layoutWidth = width;
+  document.documentElement.dataset.mantineColorScheme = scheme;
+  app.render(
+    <MantineProvider theme={theme} cssVariablesResolver={cssVariablesResolver}
+      defaultColorScheme={scheme} forceColorScheme={scheme} colorSchemeManager={colourScheme}>
+      <MemoryRouter><Preview /></MemoryRouter>
+    </MantineProvider>,
+  );
+}
+
+applyWikiAppearance();
+window.addEventListener("storage", event => {
+  if (event.key === paletteKey || event.key === widthKey || event.key === null) applyWikiAppearance();
+});
+window.addEventListener("pageshow", event => {
+  if (event.persisted) applyWikiAppearance();
+});

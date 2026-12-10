@@ -2,21 +2,140 @@
 @font-face { font-family: "Atkinson Hyperlegible Next Variable"; src: url("@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
 @font-face { font-family: "Cormorant Garamond Variable"; src: url("@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-normal.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
 @font-face { font-family: "Finlandica Variable"; src: url("@fontsource-variable/finlandica/files/finlandica-latin-wght-normal.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
-body { margin: 0; }
-.preview-bar { background: #716c9e; color: white; }
-.preview-bar > div, #preview-main, .preview-footer { max-width: 74rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 3.5rem); }
+
+/* These roles match the wiki appearance and Turva stylesheets. The light
+   values also apply before Mantine starts and when JavaScript is disabled. */
+:root {
+  --preview-canvas: #fbfaf6;
+  --preview-surface: #fff;
+  --preview-ink: #23221b;
+  --preview-heading: #363148;
+  --preview-muted: #57554e;
+  --preview-panel: #eeedf5;
+  --preview-rule: #d8d5e4;
+  --preview-border: #85837b;
+  --preview-link: #685700;
+  --preview-focus: #5b4c00;
+  --preview-table-heading: #f7f2df;
+  --preview-row-hover: #ebe5cb;
+  --preview-masthead: #716c9e;
+  --preview-masthead-text: #f8f8fc;
+  --preview-control: #ccc9ed;
+  --preview-control-text: #1a182a;
+  --preview-control-hover: #c0bde5;
+  --preview-control-pressed: #b5b2dd;
+  --preview-shell-width: 100%;
+  --preview-gutter: 1rem;
+}
+:root[data-mantine-color-scheme="dark"] {
+  --preview-canvas: #13120c;
+  --preview-surface: #1f1d17;
+  --preview-ink: #edebe2;
+  --preview-heading: #f0eef9;
+  --preview-muted: #b9b7af;
+  --preview-panel: #302d3d;
+  --preview-rule: #514d63;
+  --preview-border: #88867e;
+  --preview-link: #d6bd56;
+  --preview-focus: #ead16a;
+  --preview-table-heading: #2f2b1d;
+  --preview-row-hover: #403b25;
+}
+
+/* The wiki Standard grid measures 61 of its own rem units. Its font steps
+   from 20 to 22 to 24px; Mantine uses 16px rem units for the product UI. */
+@media (min-width: 60em) {
+  :root {
+    --wiki-grid-rem: 1.25rem;
+    --preview-shell-width: calc(100% - .5 * var(--wiki-grid-rem));
+    --preview-gutter: calc(1.5rem - .25 * var(--wiki-grid-rem));
+  }
+  :root[data-layout-width="standard"] {
+    --preview-shell-width: min(100%, calc(61 * var(--wiki-grid-rem)));
+    --preview-gutter: 1.5rem;
+  }
+}
+@media (min-width: 100em) { :root { --wiki-grid-rem: 1.375rem; } }
+@media (min-width: 125em) { :root { --wiki-grid-rem: 1.5rem; } }
+
+body {
+  /* Mantine's modal and popover portals also inherit from body. */
+  --mantine-color-body: var(--preview-canvas);
+  --mantine-color-text: var(--preview-ink);
+  --mantine-color-dimmed: var(--preview-muted);
+  --mantine-color-placeholder: var(--preview-muted);
+  --mantine-color-default: var(--preview-surface);
+  --mantine-color-default-border: var(--preview-border);
+  --mantine-color-default-color: var(--preview-ink);
+  --mantine-color-anchor: var(--preview-link);
+  --card-bg: var(--preview-panel);
+  --card-border-color: var(--preview-rule);
+  --link-color: var(--preview-link);
+  --link-hover-color: var(--preview-focus);
+  --openable-ring-colour: var(--preview-focus);
+  margin: 0;
+  background: var(--preview-canvas);
+  color: var(--preview-ink);
+}
+.preview-bar { background: var(--preview-masthead); color: var(--preview-masthead-text); }
+.preview-bar > div, #preview-main, .preview-footer {
+  box-sizing: border-box;
+  width: var(--preview-shell-width);
+  max-width: none;
+  margin-inline: auto;
+  padding-inline: var(--preview-gutter);
+}
 .preview-bar > div { display: flex; align-items: center; gap: .75rem; padding-block: .75rem; font-weight: 700; }
 #preview-main { min-height: 58vh; padding-block: 1.5rem 3rem; }
+#preview-main h1, #preview-main .mantine-Title-root { color: var(--preview-heading); }
 #preview-main h1 { font-family: "Cormorant Garamond Variable", Georgia, serif; line-height: 1.12; font-size: clamp(2.25rem, 5vw, 3.1rem); margin: .7rem 0 1rem; }
 #preview-main h1:focus { outline: none; }
+
 .preview-toolbar, .preview-toolbar nav, .preview-footer nav { display: flex; align-items: baseline; flex-wrap: wrap; gap: .45rem 1.2rem; }
 .preview-toolbar { justify-content: space-between; }
 .preview-toolbar nav, .preview-intro { max-width: 72ch; }
 .preview-intro { margin: 0 0 1.6rem; }
-.preview-reset { border: 0; padding: .3rem; background: transparent; font: inherit; cursor: pointer; }
-.preview-reset, .preview-toolbar a, .preview-footer a, noscript a { color: var(--link-color); text-decoration: underline; text-underline-offset: .18em; }
-.preview-editor { border: 1px solid var(--mantine-color-default-border); padding: 1rem; border-radius: var(--mantine-radius-md); max-width: 50rem; }
+.preview-toolbar a, .preview-footer a, noscript a, .skip-link {
+  color: var(--preview-link);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.preview-reset { padding: .3rem .7rem; font: inherit; cursor: pointer; border-radius: .35rem; }
+.preview-editor {
+  border: 1px solid var(--preview-rule);
+  background: var(--preview-panel);
+  padding: 1rem;
+  border-radius: var(--mantine-radius-md);
+}
 .preview-message { margin: .8rem 0; }
-.preview-footer { padding-block: 1.4rem; border-block-start: 1px solid var(--mantine-color-default-border); }
+.preview-footer { padding-block: 1.4rem; border-block-start: 1px solid var(--preview-rule); }
 .preview-footer > div { margin-block-end: .5rem; }
-:where(.preview-toolbar, .preview-footer) :focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+body :is(.preview-reset, .mantine-Button-root, .mantine-ActionIcon-root, .mantine-CloseButton-root) {
+  background-color: var(--preview-control);
+  border: 1px solid var(--preview-masthead);
+  color: var(--preview-control-text);
+}
+body :is(.preview-reset, .mantine-Button-root, .mantine-ActionIcon-root, .mantine-CloseButton-root):enabled:hover {
+  background-color: var(--preview-control-hover);
+}
+body :is(.preview-reset, .mantine-Button-root, .mantine-ActionIcon-root, .mantine-CloseButton-root):enabled:active {
+  background-color: var(--preview-control-pressed);
+}
+body .mantine-Input-input {
+  background-color: var(--preview-surface);
+  border-color: var(--preview-border);
+  color: var(--preview-ink);
+}
+body :is(.mantine-Popover-dropdown, .mantine-Modal-content) { background-color: var(--preview-panel); color: var(--preview-ink); }
+body .mantine-Table-th { background-color: var(--preview-table-heading); color: var(--preview-ink); }
+body .mantine-Table-tbody > tr { background-color: var(--preview-panel); }
+body .mantine-Table-tbody > tr[data-hover]:hover { background-color: var(--preview-row-hover); }
+body .mantine-Table-tbody .mantine-UnstyledButton-root {
+  color: var(--preview-link);
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+body :is(a, button, input, textarea, select, [role="combobox"]):focus-visible {
+  outline: 3px solid var(--preview-focus);
+  outline-offset: 2px;
+}

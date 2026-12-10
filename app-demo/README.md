@@ -19,4 +19,6 @@ From an extracted `source.zip`, run `node build.mjs --output ./public-demo`. Edi
 
 Serve the output directory over HTTP and open `app.html`. The wiki hosts this file under `assets/turva-app/` and supplies the return link to `demo/`. Module, font and stylesheet URLs are relative, so project Pages sites can use a repository subpath. Normal wiki builds use the distributed client and do not fetch or compile Turva.
 
+The preview opens in the wiki’s light, Wide layout. When opened from the published or local wiki, it follows the reader’s saved theme and width. These display preferences are independent of the fictional evidence note.
+
 Open HAZ-001, then MIT-001. Edit the evidence note and apply it. Return to the hazard and reopen the mitigation to inspect the changed note. Reload to restore the original evidence on the current screen. **Reset demo** restores the fictional record and returns to the hazard log. The client runs without a Turva server or Storybook and uses no browser storage for the evidence.

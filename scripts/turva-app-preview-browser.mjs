@@ -6,11 +6,13 @@ import { expect } from "@playwright/test";
 export async function checkTurvaAppPreview(browser, siteBase) {
   const base = new URL(siteBase.endsWith("/") ? siteBase : siteBase + "/");
   const context = await browser.newContext({
-    viewport: { width: 1280, height: 900 },
+    viewport: { width: 1570, height: 900 },
+    colorScheme: "dark",
     serviceWorkers: "block",
   });
+  const page = await context.newPage();
   const unexpected = [];
-  await context.route("**/*", route => {
+  await page.route("**/*", route => {
     const request = route.request();
     const url = new URL(request.url());
     if (url.origin !== base.origin || !["GET", "HEAD"].includes(request.method()) ||
@@ -21,13 +23,13 @@ export async function checkTurvaAppPreview(browser, siteBase) {
     }
     return route.continue();
   });
-  await context.routeWebSocket("**/*", socket => {
+  await page.routeWebSocket("**/*", socket => {
     unexpected.push("WebSocket");
     socket.close();
   });
   try {
-    const page = await context.newPage();
     await page.goto(new URL("assets/turva-app/app.html", base).href);
+    await checkWikiAppearance(page, base);
     await checkFictionalRecord(page);
     const notices = page.getByRole("navigation", { name: "Source and licences" });
     for (const [name, file] of [
@@ -38,10 +40,56 @@ export async function checkTurvaAppPreview(browser, siteBase) {
       await expect(notices.getByRole("link", { name })).toHaveJSProperty("href", new URL(file, page.url()).href);
     }
     assert.deepEqual(unexpected, [], "The interactive preview must run without a Turva API, writes or off-origin resources");
-    return { route: "assets/turva-app/app.html", memoryOnlyEdit: true, sourceAndNotices: true, noApiOrWrites: true };
+    return { route: "assets/turva-app/app.html", wikiColoursAndWidths: true, memoryOnlyEdit: true, sourceAndNotices: true, noApiOrWrites: true };
   } finally {
     await context.close();
   }
+}
+
+async function checkWikiAppearance(preview, base) {
+  // A direct visit on a dark OS has no saved wiki preference yet.
+  await expect(preview.locator("html")).toHaveAttribute("data-mantine-color-scheme", "light");
+  const wiki = await preview.context().newPage();
+  await wiki.goto(new URL("demo/#draft-comparison", base).href);
+  for (const [native, scheme] of [["default", "light"], ["slate", "dark"]]) {
+    if (scheme === "dark") {
+      await wiki.locator('.md-header__option[data-md-component="palette"] label:visible').click();
+      await expect(wiki.locator("body")).toHaveAttribute("data-md-color-scheme", native);
+      // The saved choice also wins when the preview's OS preference is light.
+      await preview.emulateMedia({ colorScheme: "light" });
+      await preview.reload();
+    }
+    await expect(wiki.locator("body")).toHaveAttribute("data-md-color-scheme", native);
+    await expect(preview.locator("html")).toHaveAttribute("data-mantine-color-scheme", scheme);
+    for (const [reference, target, property] of [
+      ["body", "body", "background-color"],
+      ["body", "body", "color"],
+      [".md-header", ".preview-bar", "background-color"],
+      [".md-header", ".preview-bar", "color"],
+      ["article h1", "#preview-main h1", "color"],
+      [".evidence-demo__snapshot", "table tbody tr", "background-color"],
+    ]) {
+      const expected = await wiki.locator(reference).first().evaluate((node, prop) => getComputedStyle(node).getPropertyValue(prop), property);
+      await expect(preview.locator(target).first()).toHaveCSS(property, expected);
+    }
+  }
+  for (const target of ["#preview-main h1", "[data-component=HazardTable] table"]) {
+    const gutters = await preview.locator(target).evaluate(node => {
+      const box = node.getBoundingClientRect();
+      return [box.left, document.documentElement.clientWidth - box.right];
+    });
+    assert(gutters.every(px => px >= 12 && px <= 32), `Wide preview ${target} gutters: ${gutters}`);
+  }
+  for (const width of ["standard", "wide"]) {
+    await wiki.locator(".layout-width-toggle").click();
+    await expect(wiki.locator("html")).toHaveAttribute("data-layout-width", width);
+    await preview.reload();
+    const grid = await wiki.locator(".md-main__inner.md-grid").boundingBox();
+    const main = await preview.locator("#preview-main").boundingBox();
+    assert(grid && main && Math.abs(grid.x - main.x) <= 1 && Math.abs(grid.width - main.width) <= 1,
+      `The preview must follow the saved ${width} wiki grid`);
+  }
+  await wiki.close();
 }
 
 async function checkFictionalRecord(page) {
