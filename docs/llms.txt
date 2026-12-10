@@ -1,0 +1,19 @@
+# Turva
+
+> Local research wiki about Turva’s clinical safety evidence workflow. The source review was made on 10 December 2026. A draft export records a version of the evidence. Clinical judgement and acceptance belong to people.
+
+## Start here
+
+- [Project overview](index.md)
+- [Evidence workflow and fictional example](workflow/index.md)
+- [Ownership, implementation and public resources](project/index.md)
+- [Clinical safety and release status](safety/index.md)
+
+## Sources and maintenance
+
+- [Evidence matrix](evidence/index.md)
+- [Source register](sources/index.md)
+- [Validation queue](validation/index.md)
+- [Research log](log/index.md)
+- [Agent operating guide](llm-wiki/index.md)
+- [Agent context map](llm-wiki/context-map/index.md)

@@ -1,0 +1,94 @@
+{
+  "$schema": "https://denchco.github.io/knowledge-base-wiki-documentation/schema/standard-stack-report-v1.json",
+  "schemaVersion": "1.0",
+  "operation": "resolve",
+  "selection": "latest-verified-immutable",
+  "observedAt": "2026-12-10T14:02:51.729Z",
+  "source": "https://github.com/denchco/knowledge-base-wiki-standard",
+  "readOnly": true,
+  "writesPerformed": false,
+  "currentVulnerabilityClearance": "not-checked",
+  "stack": {
+    "tag": "v0.1.0-rc.20",
+    "revision": "5bb12f777719eb83a865833801516c46321908ff",
+    "release": {
+      "id": 467873714,
+      "tag": "v0.1.0-rc.20",
+      "publishedAt": "2026-12-03T14:35:28Z",
+      "url": "https://github.com/denchco/knowledge-base-wiki-standard/releases/tag/v0.1.0-rc.20",
+      "draft": false,
+      "immutable": true
+    },
+    "qualification": {
+      "workflowPath": ".github/workflows/verify.yml",
+      "workflowId": 326543467,
+      "runId": 47123957597,
+      "attempt": 1,
+      "event": "push",
+      "headBranch": "main",
+      "headSha": "5bb12f777719eb83a865833801516c46321908ff",
+      "status": "completed",
+      "conclusion": "success",
+      "updatedAt": "2026-12-03T14:27:50Z",
+      "url": "https://github.com/denchco/knowledge-base-wiki-standard/actions/runs/47123957597"
+    },
+    "qualificationScope": "dated-release-verification",
+    "fileEvidenceScope": "selected-stack-files; full revision binds all release source",
+    "files": [
+      {
+        "path": "package.json",
+        "gitBlob": "3fb50fd4dde2f272437e5e5f6e6cfa7e8b2cc8b1",
+        "sha256": "96f5e02117eb83ae1d0667d99b229c1eb648a04ca39016767d09bd938eb522ec",
+        "bytes": 7534
+      },
+      {
+        "path": "package-lock.json",
+        "gitBlob": "86dd54f1f5874187ed4da95228b8d59cd595ece9",
+        "sha256": "ddb596a58bb12f3a1c93d0cbb8d4d0a67039a3de449f748d163cee690a59a15f",
+        "bytes": 111836
+      },
+      {
+        "path": "pyproject.toml",
+        "gitBlob": "ddbb8d5a043c5172f3aff6c35b59a4a1e46f9389",
+        "sha256": "7018b032ee53e5adb633475d2b45807bb5b377b631a5dcd3643a6e4f61d8f71f",
+        "bytes": 491
+      },
+      {
+        "path": "uv.lock",
+        "gitBlob": "99e60cf88f4006b44c89ab5f388b255b14b96e22",
+        "sha256": "ea3aceaf5c41692e57a3d457d2986f50318548293dba4d7c0b7c9453f72151cf",
+        "bytes": 226646
+      },
+      {
+        "path": ".node-version",
+        "gitBlob": "229b3ce85a631ccd5991b25f75f414171ccc7942",
+        "sha256": "584f19ccde29925286e32f566a2aa06c89efb4e2eb2bb2fc9ea5d56e2d190ac4",
+        "bytes": 8
+      },
+      {
+        "path": ".python-version",
+        "gitBlob": "5580b3d6526d8d340e22fc245364ae465747574a",
+        "sha256": "a05e0074505ce29f25abf3aebe4f7218d28e98411822f199e3272740be4e363c",
+        "bytes": 8
+      },
+      {
+        "path": "zensical.toml",
+        "gitBlob": "81a9cd92cb7901894da58f47eea284deec8b9e0d",
+        "sha256": "e6a5478c838222f92696a9ca14fa19266d982dcd8239bc628292e8dabb4c5cca",
+        "bytes": 3744
+      },
+      {
+        "path": ".wiki-standard.yaml",
+        "gitBlob": "ebfde6f596345bd35692331302cebc40af3995db",
+        "sha256": "b6f10978ca58347c57c062a03923ceeea494f400360fcf40100bcc0db59d07d3",
+        "bytes": 1470
+      },
+      {
+        "path": ".github/workflows/verify.yml",
+        "gitBlob": "2760f943b937f8cc76e1c4854e6b180829acae27",
+        "sha256": "7d95f3770c435128a3391365d0c01abce584fc554da8af44906dabee58284177",
+        "bytes": 1501
+      }
+    ]
+  }
+}

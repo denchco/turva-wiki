@@ -1,0 +1,66 @@
+/* Desktop Wide default; explicit Standard and saved reader choices remain available. */
+
+:root,
+body[data-md-color-scheme] {
+  --header-title-content-rail-offset: 8.162rem;
+  --layout-width-control-content-rail-offset: 2rem;
+  --layout-width-control-inline-start: 0.25rem;
+}
+
+.layout-width-toggle {
+  align-items: center;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: none;
+  flex: 0 0 auto;
+  font-size: 0.64rem;
+  gap: 0.25rem;
+  line-height: 1;
+  margin-inline: var(--layout-width-control-inline-start) var(--layout-width-control-content-rail-offset);
+  padding: 0 0.45rem;
+  white-space: nowrap;
+}
+
+.layout-width-toggle[aria-pressed="true"] {
+  font-weight: 700;
+}
+
+.layout-width-toggle svg {
+  fill: none;
+  height: 0.9rem;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+  width: 0.9rem;
+}
+
+@media screen and (min-width: 60em) {
+  .layout-width-toggle {
+    display: inline-flex;
+  }
+
+  .md-header__title {
+    margin-inline-start: var(--header-title-content-rail-offset);
+  }
+
+  .md-header__title .md-header__topic {
+    transform: none !important;
+  }
+
+  .md-header__source {
+    flex: 0 0 0.6rem;
+    width: 0.6rem;
+  }
+
+  html[data-layout-width="wide"] .md-grid,
+  html[data-layout-default-width="wide"]:not([data-layout-width="standard"]) .md-grid {
+    max-width: calc(100% - 0.5rem);
+  }
+}
+
+@media print {
+  .layout-width-toggle {
+    display: none !important;
+  }
+}

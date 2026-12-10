@@ -1,0 +1,60 @@
+[project]
+site_name = "Turva"
+site_description = "The clinical safety evidence workflow, people and release readiness of the open-source Turva project."
+site_url = "http://127.0.0.1:8044/"
+docs_dir = "docs"
+site_dir = "site"
+extra_css = ["assets/graph.css", "assets/content.css", "assets/layout-width.css", "assets/theme.css", "assets/turva.css"]
+extra_javascript = ["assets/vendor/mermaid.min.js", "assets/mermaid-adapter.js", "assets/wiki.js", "assets/layout-width.js"]
+nav = [
+  {"Home" = "index.md"},
+  {"Evidence workflow" = "workflow.md"},
+  {"Project and people" = "project.md"},
+  {"Safety and readiness" = "safety.md"},
+  {"Knowledge graph" = [
+    {"Explore the graph" = "graph.md"},
+    {"Three-dimensional view" = "graph-3d.md"}
+  ]},
+  {"Sources and evidence" = [
+    {"Source register" = "sources.md"},
+    {"Evidence matrix" = "evidence.md"},
+    {"Validation queue" = "validation.md"},
+    {"Research log" = "log.md"},
+    {"Wiki status" = "project/status.md"}
+  ]},
+  {"LLM Wiki" = "llm-wiki/index.md"}
+]
+
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+footnotes = {}
+source_citations = { register_file = "docs/sources.md" }
+tables = {}
+"pymdownx.details" = {}
+
+[[project.markdown_extensions."pymdownx.superfences".custom_fences]]
+name = "mermaid"
+class = "mermaid"
+format = "pymdownx.superfences.fence_code_format"
+
+[project.theme]
+custom_dir = "overrides"
+font = false
+features = ["search.highlight"]
+logo = "assets/brand/turva-mark.svg"
+favicon = "assets/brand/turva-mark.svg"
+
+[[project.theme.palette]]
+scheme = "default"
+primary = "custom"
+accent = "custom"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+scheme = "slate"
+primary = "custom"
+accent = "custom"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to light mode"
