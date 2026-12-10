@@ -12,6 +12,7 @@
     "browser:install": "playwright install chromium webkit",
     "browser:install:ci": "playwright install --with-deps chromium webkit",
     "build": "npm run graph:update && npm run build:site",
+    "build:pages": "node scripts/build-pages.mjs",
     "build:site": "npm run check:toolchain && npm run prepare:runtime && npm run prepare:appearance && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=scripts uv run --no-sync zensical build -f zensical.appearance.toml --strict && npm run check:renderer && npm run build:llms",
     "graph:publish": "node scripts/publish-graphify-assets.mjs",
     "graph:update": "npm run check:toolchain && npm run prepare:runtime && PYTHONDONTWRITEBYTECODE=1 uv run --no-sync python -I -B scripts/graphify-update.py && npm run graph:publish",

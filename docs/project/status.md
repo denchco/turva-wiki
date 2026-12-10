@@ -7,7 +7,7 @@ status: draft
 
 # Wiki status
 
-This local wiki covers the documented safety workflow, who owns Turva and what the project says about its readiness. Its source review dates to 10 December 2026. The [research log](../log.md) records how the material was selected.
+This wiki covers the documented safety workflow, who owns Turva and what the project says about its readiness. Its source review dates to 10 December 2026. The [research log](../log.md) records how the material was selected. The wiki’s [interactive demo](../demo.md) uses an original fictional handover to explain how source versions affect a draft.
 
 ## Verification follow-up
 

@@ -41,5 +41,6 @@ capabilities:
   human_wiki_url: "http://127.0.0.1:8044/"
   local_service: "macos-launchd"
   standard_release_tag: "v0.1.0-rc.20"
-  deployment: false
+  public_repository: "https://github.com/denchco/turva-wiki"
+  deployment: "github-pages"
 deviations: []

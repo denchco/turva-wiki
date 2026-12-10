@@ -1,0 +1,76 @@
+name: Publish GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - name: Select the Turva application toolchain
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26.15.0
+          package-manager-cache: false
+      - name: Build the application preview from its pinned public source
+        env:
+          TURVA_REVISION: a314727316de8b1452cde85a9658c6b1a43b0e0c
+          GIT_TERMINAL_PROMPT: "0"
+        run: |
+          source_dir="$RUNNER_TEMP/turva-upstream"
+          git init -q "$source_dir"
+          git -C "$source_dir" -c credential.helper= fetch --quiet --no-tags --depth=1 https://github.com/turva-uk/turva.git "$TURVA_REVISION"
+          test "$(git -C "$source_dir" rev-parse FETCH_HEAD)" = "$TURVA_REVISION"
+          node app-demo/build.mjs --upstream "$source_dir"
+      - name: Select the wiki toolchain
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.13.8"
+          python-version: "3.12.16"
+          require-checksums: true
+      - name: Install locked dependencies
+        run: |
+          npm install --global --ignore-scripts --no-audit --no-fund npm@11.21.3
+          npm ci
+          uv sync --frozen
+      - name: Build and check the public wiki
+        env:
+          PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: npm run build:pages
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: output/pages
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

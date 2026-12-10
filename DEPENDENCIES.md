@@ -11,7 +11,7 @@ This repository implements `standard-production` of the DenchCo Knowledge Base W
 | Browser proof | Rendered verification | Chromium and WebKit binaries matching Playwright in package-lock.json |
 | Provenance | Maintenance workspace | Git >=2.41 and colocated Jujutsu 0.45.1 |
 | Managed local preview | Persistent canonical Wiki URL | macOS launchd, a user-scoped shared register, and `service-identity-v1` marker health |
-| Deployment | Consumer-owned publication | Local loopback only |
+| Deployment | GitHub Pages | A GitHub Actions workflow publishes the static wiki and demo. The macOS loopback service serves the local maintainer build. |
 | Verification artifacts | Complete profile evaluation | `output/verification/receipt.json` conforming to verification-receipt v1 and paired `output/verification/conformance-report.json` |
 | Standard proposals | Optional reusable-change handoff | Existing Node, schema validator, and YAML dependencies for the thin local CLI; browser/network access only for an explicitly requested governed-form open or upstream registry comparison |
 

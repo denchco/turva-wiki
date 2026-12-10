@@ -11,6 +11,8 @@ import { deriveAppearance } from "./wiki-appearance.mjs";
 import { checkTurvaMasthead } from "./turva-masthead-browser.mjs";
 import { checkTurvaBrand } from "./turva-brand-browser.mjs";
 import { checkWorkflowDiagram } from "./workflow-diagram-browser.mjs";
+import { checkEvidenceDemo } from "./evidence-demo-browser.mjs";
+import { checkTurvaAppPreview } from "./turva-app-preview-browser.mjs";
 
 const output = "output/verification";
 mkdirSync(output, { recursive: true });
@@ -149,6 +151,9 @@ async function inspectEngine(name, engine, origin) {
     await inspectSearch(page);
     result.search = { query: "Follow a safety file", destination: "/workflow/" };
     result.diagram = await checkWorkflowDiagram(browser, origin);
+    result.demo = await checkEvidenceDemo(page, origin);
+    result.applicationPreview = await checkTurvaAppPreview(browser, origin);
+    await page.setViewportSize({ width: 1440, height: 900 });
     for (const dimensions of [2, 3]) result.graphs.push(await inspectGraph(page, origin, dimensions));
     await page.setViewportSize({ width: 390, height: 844 });
     for (const route of ["/workflow/", "/project/", "/safety/", "/graph/", "/graph-3d/", "/sources/", "/evidence/", "/validation/", "/llm-wiki/"]) {

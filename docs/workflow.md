@@ -24,6 +24,8 @@ flowchart TB
 
 A hazard records what could go wrong and the harm that could follow. The CSO supplies severity, likelihood and justification. Turva derives a risk level for the initial assessment and another for residual risk. A linked mitigation describes the control and its evidence. Recording that a control was implemented leaves the assessment in the CSO’s hands. [SRC-004](sources.md#src-004) [SRC-009](sources.md#src-009)
 
+To try the review in your browser, open the wiki’s [handover evidence demo](demo.md). Compare a draft with two versions of its source record. The exercise uses fictional referrals and resets when you reload.
+
 ## Worked example · BP@Home
 
 The project supplies a fictional remote blood pressure monitoring deployment with six hazards and seven mitigations. Its [local demo walkthrough](https://github.com/turva-uk/turva/blob/a314727316de8b1452cde85a9658c6b1a43b0e0c/demo/README.md) describes setup and sign-in. Use its fictional records for this exercise. [SRC-009](sources.md#src-009)

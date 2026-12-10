@@ -18,6 +18,7 @@ Turva gives a Clinical Safety Officer (CSO) a web interface for recording hazard
 ## Explore the wiki
 
 - [Follow a safety file](workflow.md) from a hazard in the fictional BP@Home example to the evidence captured in a draft PDF.
+- [Try the evidence demo](demo.md) to trace a missed referral through a handover and see which evidence an earlier draft contains.
 - [Meet the project](project.md) and find the people, repositories and working documentation behind Turva.
 - [Check the safety position](safety.md) before interpreting a risk level, a CSO declaration or a generated document.
 

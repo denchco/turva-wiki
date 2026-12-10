@@ -10,7 +10,7 @@ status: "draft"
 | Task | Required target context | Add when needed |
 |---|---|---|
 | Explain the subject | [Evidence workflow](../workflow.md) and [safety and readiness](../safety.md) | Sources and limitations |
-| Compare a draft export with a later file | [Worked example](../workflow.md) and the controlled PDF decision in the [source register](../sources.md#src-007) | `knowledge/concepts/controlled-export.md` |
+| Compare a draft export with a later file | [Worked example](../workflow.md) and the controlled PDF decision in the [source register](../sources.md#src-007) | [Interactive handover exercise](../demo.md) and `knowledge/concepts/controlled-export.md` |
 | Identify who is accountable | [Project and people](../project.md) and [safety status](../safety.md) | Keep the technical owner, file CSO and platform clinical owner distinct. |
 | Assess a new release claim | [Evidence matrix](../evidence.md) and [validation queue](../validation.md) | [Wiki status](../project/status.md) and the upstream release revision |
 | Research a claim | Source register and relevant concept | Validation queue and Graphify |

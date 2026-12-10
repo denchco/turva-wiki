@@ -15,3 +15,4 @@ status: draft
 - Checked the Wayback Machine’s homepage index and availability records for both hostnames. Both queries resolved to `https://turva.org/` on 24 March 2026 at 13:00:19 UTC. Read the archived HTML and its JavaScript to establish the landing page’s wording. [SRC-014](sources.md#src-014)
 - Compared the November and August captures, the archived application scripts and the project’s landing-page source. Checked the later March path records against the homepage digest and the application’s route definitions. [SRC-015](sources.md#src-015) [SRC-016](sources.md#src-016)
 - Traced the public claims into the [evidence matrix](evidence.md). Added unresolved questions to the [validation queue](validation.md).
+- Added the wiki’s [fictional referral handover](demo.md) as a teaching example. The [workflow guide](workflow.md) identifies the separate BP@Home case that the Turva maintainers supply.

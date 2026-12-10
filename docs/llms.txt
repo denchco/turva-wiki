@@ -1,11 +1,12 @@
 # Turva
 
-> Local research wiki about Turva’s clinical safety evidence workflow. The source review was made on 10 December 2026. A draft export records a version of the evidence. Clinical judgement and acceptance belong to people.
+> Independent research wiki about Turva’s clinical safety evidence workflow. The source review was made on 10 December 2026. A draft export records a version of the evidence. Clinical judgement and acceptance belong to people.
 
 ## Start here
 
 - [Project overview](index.md)
 - [Evidence workflow and fictional example](workflow/index.md)
+- [Wiki simulation of a referral handover and draft comparison](demo/index.md)
 - [Ownership, implementation and public resources](project/index.md)
 - [Clinical safety and release status](safety/index.md)
 

@@ -6,6 +6,8 @@ The header uses the Turva project’s master logo. The browser tab uses the proj
 
 The declared licence decision for `Turva` original work is `No new public licence has been selected for original local work`. This record documents that decision only for work the repository owner has authority to license; it does not expand rights in material the repository does not own.
 
+The standalone application preview uses Turva interface components at the revision recorded above. The adaptation in `app-demo/` is distributed under GNU AGPL v3. The preview footer links to its corresponding source, the licence text and the notices for bundled packages. The wiki’s fictional records contain no patient data. [Preview source and build instructions](app-demo/README.md).
+
 Third-party dependencies, generated vendor bundles, quoted material, and registered sources retain their own licences or usage terms. This repository does not relicense them. Do not redistribute source material merely because it is cited or was available to an agent.
 
 Source retention is governed by `SOURCE_POLICY.md`. When an authority is removed, restricted, or corrected, removal consequences propagate to dependent claims, concepts, and generated outputs while preserving only a safe audit record.

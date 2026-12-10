@@ -1,0 +1,22 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+@font-face { font-family: "Atkinson Hyperlegible Next Variable"; src: url("@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond Variable"; src: url("@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-normal.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "Finlandica Variable"; src: url("@fontsource-variable/finlandica/files/finlandica-latin-wght-normal.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+body { margin: 0; }
+.preview-bar { background: #716c9e; color: white; }
+.preview-bar > div, #preview-main, .preview-footer { max-width: 74rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 3.5rem); }
+.preview-bar > div { display: flex; align-items: center; gap: .75rem; padding-block: .75rem; font-weight: 700; }
+#preview-main { min-height: 58vh; padding-block: 1.5rem 3rem; }
+#preview-main h1 { font-family: "Cormorant Garamond Variable", Georgia, serif; line-height: 1.12; font-size: clamp(2.25rem, 5vw, 3.1rem); margin: .7rem 0 1rem; }
+#preview-main h1:focus { outline: none; }
+.preview-toolbar, .preview-toolbar nav, .preview-footer nav { display: flex; align-items: baseline; flex-wrap: wrap; gap: .45rem 1.2rem; }
+.preview-toolbar { justify-content: space-between; }
+.preview-toolbar nav, .preview-intro { max-width: 72ch; }
+.preview-intro { margin: 0 0 1.6rem; }
+.preview-reset { border: 0; padding: .3rem; background: transparent; font: inherit; cursor: pointer; }
+.preview-reset, .preview-toolbar a, .preview-footer a, noscript a { color: var(--link-color); text-decoration: underline; text-underline-offset: .18em; }
+.preview-editor { border: 1px solid var(--mantine-color-default-border); padding: 1rem; border-radius: var(--mantine-radius-md); max-width: 50rem; }
+.preview-message { margin: .8rem 0; }
+.preview-footer { padding-block: 1.4rem; border-block-start: 1px solid var(--mantine-color-default-border); }
+.preview-footer > div { margin-block-end: .5rem; }
+:where(.preview-toolbar, .preview-footer) :focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }

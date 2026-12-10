@@ -1,0 +1,20 @@
+{
+  "@floating-ui/core@1.8.0": "https://github.com/floating-ui/floating-ui/tree/12d94738472e922e1b3fa31b02b2b61b9ed77e6a/packages/core",
+  "@floating-ui/dom@1.8.0": "https://github.com/floating-ui/floating-ui/tree/12d94738472e922e1b3fa31b02b2b61b9ed77e6a/packages/dom",
+  "@floating-ui/react-dom@2.1.9": "https://github.com/floating-ui/floating-ui/tree/12d94738472e922e1b3fa31b02b2b61b9ed77e6a/packages/react-dom",
+  "@floating-ui/react@0.27.20": "https://github.com/floating-ui/floating-ui/tree/12d94738472e922e1b3fa31b02b2b61b9ed77e6a/packages/react",
+  "@floating-ui/utils@0.2.12": "https://github.com/floating-ui/floating-ui/tree/12d94738472e922e1b3fa31b02b2b61b9ed77e6a/packages/utils",
+  "@fontsource-variable/atkinson-hyperlegible-next@5.3.0": "https://github.com/fontsource/font-files/tree/02b28c06b126c852a5b966b44aef777ca923f6f6/fonts/variable/atkinson-hyperlegible-next",
+  "@fontsource-variable/cormorant-garamond@5.3.0": "https://github.com/fontsource/font-files/tree/02b28c06b126c852a5b966b44aef777ca923f6f6/fonts/variable/cormorant-garamond",
+  "@fontsource-variable/finlandica@5.3.0": "https://github.com/fontsource/font-files/tree/02b28c06b126c852a5b966b44aef777ca923f6f6/fonts/variable/finlandica",
+  "@mantine/core@9.8.0": "https://github.com/mantinedev/mantine/tree/c4036a006fa5682f5f18d26c9cdaee95685c7397/packages/@mantine/core",
+  "@mantine/hooks@9.8.0": "https://github.com/mantinedev/mantine/tree/c4036a006fa5682f5f18d26c9cdaee95685c7397/packages/@mantine/hooks",
+  "@tabler/icons-react@3.51.0": "https://github.com/tabler/tabler-icons/tree/58f60538fe2fab2e1459a09198f9bd3b033bf90e/packages/icons-react",
+  "clsx@2.1.1": "https://github.com/lukeed/clsx/tree/925494cf31bcd97d3337aacd34e659e80cae7fe2",
+  "dompurify@3.5.0": "https://github.com/cure53/DOMPurify/tree/dbed59119d6761e4fc321a4173355f77b2ee29db",
+  "marked@17.0.6": "https://github.com/markedjs/marked/tree/e07037e943f75f3f941785af49d57d2f59780f71",
+  "react-dom@19.3.1": "https://github.com/react/react/tree/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom",
+  "react-router@8.5.1": "https://github.com/remix-run/react-router/tree/a2783e6612b8424e9e1a5e3e2d69435805ee51dc/packages/react-router",
+  "react@19.3.1": "https://github.com/react/react/tree/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react",
+  "scheduler@0.28.0": "https://github.com/react/react/tree/1d34f91dfde6bba84d08b683aaba164c7194dacb/packages/scheduler"
+}

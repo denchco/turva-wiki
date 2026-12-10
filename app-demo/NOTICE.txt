@@ -1,0 +1,9 @@
+Turva application preview
+
+This preview uses Turva by the turva-uk contributors and preserves their copyright notices.
+Upstream source: https://github.com/turva-uk/turva/tree/a314727316de8b1452cde85a9658c6b1a43b0e0c
+The wiki adaptation, dated 10 December 2026, connects selected Turva interface components to fictional, browser-local records for a static demonstration.
+
+Turva and this adaptation are distributed under the GNU Affero General Public License, version 3. You may copy, modify and redistribute this work under those terms. The software comes without warranty.
+
+The published preview supplies the full licence in LICENSE.txt, the source download in source.zip and its bundled package notices in THIRD-PARTY-NOTICES.txt. Each package retains the terms and attributions listed for it.
