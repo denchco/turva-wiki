@@ -32,3 +32,11 @@ The React interface calls a Django REST Framework API. Git holds the Markdown an
 The application README assigns AGPL-3.0 to the code and CC BY-SA 4.0 to written documentation. Consult each repository’s own licence when reusing related material. [SRC-002](sources.md#src-002) [SRC-003](sources.md#src-003) [SRC-010](sources.md#src-010)
 
 On 10 December 2026, `turva.org` returned Cloudflare Error 1000. The project documentation on GitHub Pages was reachable the same day. [SRC-012](sources.md#src-012) [SRC-013](sources.md#src-013)
+
+## Archived homepage
+
+The [latest archived homepage](https://web.archive.org/web/20260324130019/https://turva.org/) was captured on **24 March 2026 at 13:00:19 UTC**. It described Turva as a clinical safety compliance platform and said public access was coming soon. Its GitHub button pointed to `digital-clinical-safety-alliance/turva`, which now redirects to the Turva team’s repository. The page text is preserved in the archived JavaScript. [SRC-014](sources.md#src-014)
+
+The [28 November 2025 homepage](https://web.archive.org/web/20251128142813/https://turva.org/) used the same page script as the March capture. The August 2025 captures used an earlier script with a shorter “Coming soon!” notice. These messages document what visitors were told at the time. [SRC-015](sources.md#src-015)
+
+The archive also lists ten paths dated **26 March 2026 at 10:39:31 UTC**, including `/hazard-log/` and `/clinical-safety-case-report/`. Each served the same HTML as the homepage. The application routed those paths to its missing-page screen, so their names provide no evidence of a published hazard log or safety case. [SRC-016](sources.md#src-016)
