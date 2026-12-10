@@ -5,16 +5,21 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createInterface } from "node:readline";
 import { chromium, webkit } from "@playwright/test";
 import { checkGoverningQuestionInsets, findGoverningQuestionRoutes } from "./governing-question-browser.mjs";
-import { inspectHeaderControls, tabTo } from "./header-browser-contract.mjs";
+import { inspectHeaderControls, rgba, tabTo } from "./header-browser-contract.mjs";
+
+import { deriveAppearance } from "./wiki-appearance.mjs";
+import { checkTurvaMasthead } from "./turva-masthead-browser.mjs";
+import { checkTurvaBrand } from "./turva-brand-browser.mjs";
+import { checkWorkflowDiagram } from "./workflow-diagram-browser.mjs";
 
 const output = "output/verification";
 mkdirSync(output, { recursive: true });
-const config = JSON.parse(readFileSync("config/wiki-appearance.json", "utf8"));
+const appearance = deriveAppearance(JSON.parse(readFileSync("config/wiki-appearance.json", "utf8")));
+const masthead = JSON.parse(readFileSync("config/turva-masthead.json", "utf8"));
 const report = { ok: false, engines: {} };
 const server = spawn(process.execPath, ["scripts/serve-built-site.mjs"], {
   env: { ...process.env, HOST: "127.0.0.1", PORT: "0", SITE_DIR: "site" }, stdio: ["ignore", "pipe", "inherit"]
 });
-const foreground = "rgb(" + config.accent.slice(1).match(/../g).map(c => parseInt(c, 16)).join(", ") + ")";
 
 async function readPage(page, origin, route) {
   const response = await page.goto(origin + route, { waitUntil: "networkidle" });
@@ -86,7 +91,7 @@ async function inspectSearch(page) {
 async function inspectEngine(name, engine, origin) {
   const browser = await engine.launch();
   const defects = [], external = [];
-  const result = { ok: false, viewports: [], questionRoutes: [], graphs: [] };
+  const result = { ok: false, masthead: [], viewports: [], questionRoutes: [], graphs: [] };
   report.engines[name] = result;
   try {
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
@@ -97,6 +102,12 @@ async function inspectEngine(name, engine, origin) {
       }
       return route.continue();
     });
+    const brandPage = await context.newPage();
+    try {
+      result.brand = await checkTurvaBrand(brandPage, origin);
+    } finally {
+      await brandPage.close();
+    }
     const page = await context.newPage();
     page.setDefaultTimeout(15000);
     page.on("pageerror", error => defects.push(error.message));
@@ -111,7 +122,10 @@ async function inspectEngine(name, engine, origin) {
       await withinViewport(page);
       assert.equal(await page.locator(".layout-width-toggle").isVisible(), width >= 960);
       const { snapshot, contrast } = await inspectHeaderControls(page, { scheme: "default", label: name + "/" + width, hover: false });
-      assert.equal(snapshot.header.background, foreground);
+      assert.deepEqual(rgba(snapshot.header.background), rgba(masthead.accent));
+      if (width === 1440) result.masthead.push(await checkTurvaMasthead(page, {
+        scheme: "default", label: name + "/light", masthead, palette: appearance.light,
+      }));
       if (width !== 320) {
         await page.screenshot({ path: `${output}/${name}-${width}.png` });
         result.citation = await inspectCitation(page);
@@ -129,21 +143,12 @@ async function inspectEngine(name, engine, origin) {
     await page.waitForFunction(() => document.body.dataset.mdColorScheme === "slate");
     await page.reload({ waitUntil: "networkidle" });
     assert.equal(await page.locator("body").getAttribute("data-md-color-scheme"), "slate");
-    await inspectHeaderControls(page, { scheme: "slate", label: name + "/dark", hover: false });
+    result.masthead.push(await checkTurvaMasthead(page, {
+      scheme: "slate", label: name + "/dark", masthead, palette: appearance.dark,
+    }));
     await inspectSearch(page);
     result.search = { query: "Follow a safety file", destination: "/workflow/" };
-    const diagram = page.locator("div.mermaid").first();
-    await diagram.waitFor({ state: "visible" });
-    const bounds = await diagram.boundingBox();
-    assert(bounds.width > 50 && bounds.height > 50);
-    if (name === "chromium") {
-      const cdp = await context.newCDPSession(page);
-      await cdp.send("DOM.enable");
-      const { nodes } = await cdp.send("DOM.getFlattenedDocument", { depth: -1, pierce: true });
-      assert(nodes.some(node => node.nodeName.toLowerCase() === "svg" && node.attributes?.includes("flowchart-v2")));
-      await cdp.detach();
-    }
-    result.diagram = { route: "/workflow/", width: bounds.width, height: bounds.height };
+    result.diagram = await checkWorkflowDiagram(browser, origin);
     for (const dimensions of [2, 3]) result.graphs.push(await inspectGraph(page, origin, dimensions));
     await page.setViewportSize({ width: 390, height: 844 });
     for (const route of ["/workflow/", "/project/", "/safety/", "/graph/", "/graph-3d/", "/sources/", "/evidence/", "/validation/", "/llm-wiki/"]) {

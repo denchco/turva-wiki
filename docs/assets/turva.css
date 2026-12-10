@@ -74,3 +74,8 @@ body[data-md-color-scheme="slate"] {
   .md-typeset h1 { margin-top: .3em; }
   .md-typeset h2 { font-size: 1.35rem; }
 }
+
+/* Use the same reading rail for the workflow prose, list, headings and figure. */
+.md-content__inner:has(> .turva-workflow-title) > :is(p, ol) {
+  max-width: none;
+}

@@ -42,8 +42,8 @@ format = "pymdownx.superfences.fence_code_format"
 custom_dir = "overrides"
 font = false
 features = ["search.highlight"]
-logo = "assets/brand/turva-mark.svg"
-favicon = "assets/brand/turva-mark.svg"
+logo = "assets/brand/turva-solid-yellow-purple-master-logo.png"
+favicon = "assets/brand/turva-favicon.svg"
 
 [[project.theme.palette]]
 scheme = "default"

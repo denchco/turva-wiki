@@ -2,6 +2,8 @@
 
 The adapted DenchCo implementation and templates retain their upstream MIT terms. See [the upstream licence](third-party/denchco-standard/LICENSE). The included design validator carries its own notices under `tools/design-md/`.
 
+The header uses the Turva project’s master logo. The browser tab uses the project’s favicon. Both files retain their original bytes from revision `a314727316de8b1452cde85a9658c6b1a43b0e0c`. The Turva repository includes the GNU Affero General Public License v3.0. [Master logo](https://github.com/turva-uk/turva/blob/a314727316de8b1452cde85a9658c6b1a43b0e0c/docs/docs/assets/turva-solid-yellow-purple-master-logo.png) · [Favicon](https://github.com/turva-uk/turva/blob/a314727316de8b1452cde85a9658c6b1a43b0e0c/frontend/public/favicon.svg) · [Upstream licence](third-party/turva/LICENSE).
+
 The declared licence decision for `Turva` original work is `No new public licence has been selected for original local work`. This record documents that decision only for work the repository owner has authority to license; it does not expand rights in material the repository does not own.
 
 Third-party dependencies, generated vendor bundles, quoted material, and registered sources retain their own licences or usage terms. This repository does not relicense them. Do not redistribute source material merely because it is cited or was available to an agent.

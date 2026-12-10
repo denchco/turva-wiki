@@ -222,7 +222,13 @@ function buildReceipt(provenance) {
     },
     "check:citations-built": { files: ["output/verification/citations.json"], controls: [proof("LINK-002", "built-citations")] },
     "check:browser": {
-      files: ["output/verification/browser.json", "scripts/check-reader-browser.mjs", "scripts/governing-question-browser.mjs"],
+      files: [
+        "output/verification/browser.json", "scripts/check-reader-browser.mjs", "scripts/governing-question-browser.mjs",
+        "scripts/turva-brand-browser.mjs", "scripts/turva-masthead-browser.mjs", "scripts/workflow-diagram-browser.mjs",
+        "docs/assets/layout-width.css", "docs/assets/turva.css", "docs/workflow.md", "zensical.toml",
+        "config/turva-masthead.json", "scripts/prepare-wiki-appearance.mjs",
+        "docs/assets/brand/turva-solid-yellow-purple-master-logo.png", "docs/assets/brand/turva-favicon.svg",
+      ],
       controls: [proof("RUNTIME-001", "canonical-http"), proof("HUMAN-001", "http browser-navigation"),
         proof("HUMAN-002", "browser-presentation browser-question-insets"), proof("HUMAN-004", "browser-repetitions"), proof("LINK-002", "browser-citations"),
         proof("DESIGN-001", "browser-layout"), proof("GRAPH-001", "browser-2d browser-3d"), proof("RENDER-001", "browser-network")],

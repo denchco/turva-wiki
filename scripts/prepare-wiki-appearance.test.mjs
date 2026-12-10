@@ -56,3 +56,16 @@ test("graph publication consumes the same families and initial native appearance
     }
   }
 });
+
+test("Turva derives a scoped masthead and rejects a fill that loses the logo field", t => {
+  const root = fixture(t);
+  writeFileSync(path.join(root, "config/wiki-appearance.json"), JSON.stringify({ ...config, accent: "#dec55e" }));
+  const masthead = path.join(root, "config/turva-masthead.json");
+  writeFileSync(masthead, JSON.stringify({ accent: "#716c9e" }));
+  prepareWikiAppearance(root);
+  const css = readFileSync(path.join(root, "docs/assets/appearance/appearance.css"), "utf8");
+  assert.match(css, /\.md-header \{\s*--header-background: #716c9e;/);
+  assert.match(css, /--brand-accent: #dec55e;/);
+  writeFileSync(masthead, JSON.stringify({ accent: "#dec55e" }));
+  assert.throws(() => prepareWikiAppearance(root), /must contrast with the official logo/);
+});

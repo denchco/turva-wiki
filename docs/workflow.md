@@ -5,7 +5,7 @@ description: Trace a fictional hazard through assessment, mitigation, version hi
 status: draft
 ---
 
-# Follow a safety file
+# Follow a safety file { .turva-workflow-title }
 
 A Clinical Safety Management File (CSMF) collects the evidence for one system in its setting. Turva stores each file as a Git repository. The web application handles the commits when an authorised user saves a change. [SRC-003](sources.md#src-003) [SRC-006](sources.md#src-006)
 

@@ -2,7 +2,6 @@
 
 :root,
 body[data-md-color-scheme] {
-  --header-title-content-rail-offset: 8.162rem;
   --layout-width-control-content-rail-offset: 2rem;
   --layout-width-control-inline-start: 0.25rem;
 }
@@ -40,10 +39,6 @@ body[data-md-color-scheme] {
     display: inline-flex;
   }
 
-  .md-header__title {
-    margin-inline-start: var(--header-title-content-rail-offset);
-  }
-
   .md-header__title .md-header__topic {
     transform: none !important;
   }
@@ -56,6 +51,32 @@ body[data-md-color-scheme] {
   html[data-layout-width="wide"] .md-grid,
   html[data-layout-default-width="wide"]:not([data-layout-width="standard"]) .md-grid {
     max-width: calc(100% - 0.5rem);
+  }
+}
+
+/* Zensical displays the navigation sidebar at 76.25em. The article and
+   header share its column and inset, independently of the logo’s aspect ratio. */
+@media screen and (min-width: 76.25em) {
+  body {
+    --wiki-navigation-width: 12.1rem;
+    --wiki-article-inset: 1.2rem;
+  }
+
+  .md-sidebar--primary { width: var(--wiki-navigation-width); }
+  .md-content__inner { margin-inline-start: var(--wiki-article-inset); }
+
+  .md-header__inner {
+    position: relative;
+    padding-inline-start: 0;
+  }
+
+  .md-header__inner > .md-logo {
+    position: absolute;
+    inset-inline-start: .4rem;
+  }
+
+  .md-header__title {
+    margin-inline-start: calc(var(--wiki-navigation-width) + var(--wiki-article-inset));
   }
 }
 

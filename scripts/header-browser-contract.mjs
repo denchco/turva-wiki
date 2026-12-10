@@ -217,7 +217,8 @@ export async function measureHeader(page) {
         } : null,
       };
     };
-    const probe = document.createElement("span"); document.body.append(probe);
+    const probe = document.createElement("span");
+    document.querySelector(".md-header").append(probe);
     const tokens = {};
     for (const token of ["header-surface", "header-text", "header-control-text", "header-control-surface", "header-hover", "header-hover-text", "header-pressed", "header-pressed-text"]) {
       probe.style.color = `var(--${token})`; tokens[token] = getComputedStyle(probe).color;
